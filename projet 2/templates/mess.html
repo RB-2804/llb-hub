@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>report</title>
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="textInputContainer">
+        <input type="text" id="textInput" placeholder="Entrez du texte..." autofocus>
+        <button onclick="displayText()">Valider</button>
+    </div>
+    <div id="textDisplayContainer"></div>
+    <button onclick="showTextInput()" id="showTextInputBtn" class="hidden">Ajouter du texte</button>
+
+    <script>
+        var isFirstTime = true;
+
+        function displayText() {
+            var inputText = document.getElementById("textInput").value.trim();
+            if (inputText !== "") {
+                var textDisplayContainer = document.getElementById("textDisplayContainer");
+                var textDisplay = document.createElement("div");
+                textDisplay.textContent = inputText;
+                textDisplayContainer.appendChild(textDisplay);
+                if (isFirstTime) {
+                    document.getElementById("textInputContainer").style.display = "none";
+                    isFirstTime = false;
+                    document.getElementById("showTextInputBtn").classList.remove("hidden");
+                }
+                document.getElementById("textInput").value = "";
+            }
+        }
+
+        function showTextInput() {
+            var newTextInput = document.createElement("div");
+            newTextInput.innerHTML = '<input type="text" class="newTextInput" placeholder="Entrez du texte..."><button onclick="displayNewText(this)">Valider</button>';
+            document.body.appendChild(newTextInput);
+            document.getElementById("showTextInputBtn").classList.add("hidden");
+        }
+
+        function displayNewText(button) {
+            var inputText = button.previousElementSibling.value.trim();
+            if (inputText !== "") {
+                var textDisplayContainer = document.getElementById("textDisplayContainer");
+                var textDisplay = document.createElement("div");
+                textDisplay.textContent = inputText;
+                textDisplayContainer.appendChild(textDisplay);
+                button.parentNode.remove();
+                document.getElementById("showTextInputBtn").classList.remove("hidden");
+            }
+        }
+
+        document.getElementById("textInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                if (document.getElementById("textInputContainer").style.display !== "none") {
+                    displayText();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
