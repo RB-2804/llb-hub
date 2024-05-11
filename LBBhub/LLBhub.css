@@ -24,6 +24,28 @@ justify-content: center;
 color: #303030;
 }
 
+/* Crossword sur la page d'accueil */
+.dropdown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px; 
+    box-sizing: border-box;
+}
+.logo {
+    max-width: 60px; 
+    height: auto;
+    position: absolute; 
+    top: 0; 
+    left: 10px; 
+}
+#crossword {
+	width : 50px;
+	height : 50px;
+	float: left;
+}
+
 /* Style pour le profil */
 .image-container {
   width: 200px;
@@ -47,12 +69,6 @@ color: #303030;
 }
 #image-preview:hover {
   transform: scale(1.1);
-}
-
-#crossword {
-width : 50px;
-height : 50px;
-float: left;
 }
 
 /* Styles pour le menu déroulant */
@@ -102,7 +118,7 @@ float: left;
 
 /* Styles supplémentaires pour la mise en forme */
 .profil {
-    margin-left: 200px; 
+    margin-left: 0; 
 }
 
 /* Esthétique des boutons */
