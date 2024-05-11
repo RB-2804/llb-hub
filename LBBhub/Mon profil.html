@@ -4,9 +4,9 @@
 	<head>
 
 		<meta charset="utf-8">
-		<link href="Page d'accueil.css" rel="stylesheet">
+		<link href="LLBhub.css" rel="stylesheet">
 
-		<title> LLBhub </title>
+		<title> LLBhub - Profil</title>
 
 		<h1> LLBhub </h1>
 
@@ -15,9 +15,36 @@
 	</head>
 	
 	<body>
+		<h2>Mon profil</h2>
+		
+		<div class="dropdown">
+		  <button class="mainmenubtn"><img src="images/menu.png"></button>
+		  <div class="dropdown-child">
+			<a href="LLBhub.html">Se déconnecter</a>
+			<a href="Mon profil.html">Mon profil</a>
+			<a href="discussions.html">Messagerie</a>
+			<a href="http://wwww.yourdomain.com/page4.html">Sub-Menu 4</a>
+			<a href="http://wwww.yourdomain.com/page5.html">Sub-Menu 5</a>
+		  </div>
+		</div><br>
+		
+
+		<div class="profil">
+		<form action="traitement_formulaire.php" method="post" enctype="multipart/form-data">
+			
+			<br><input class="button-18" role="button" type="file" id="image" name="image"><br><br>
+			
+			<div class="image-container">
+				<img id="image-preview" src="#" >
+			</div>
+
+			<script src="preview_image.js"></script>
+		</form>
+		</div>
 		
 		
 		
+
 	</body>
 	
 	
