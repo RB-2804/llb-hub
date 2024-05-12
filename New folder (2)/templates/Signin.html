@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/LLBhub.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>LLBhub - Connexion</title>
+    <h1>LLBhub</h1>
+    <h2>Créer un compte</h2>
+</head>
+<body>
+    <form id="formulaire-connexion" action="{{ url_for('signin') }}" method="post" onsubmit="return validerFormulaire()">
+        <ul>
+            <label for="id">Identifiant Pronote :</label>
+            <input type="text" id="id" name="user_id" required>
+            <br />
+            <br />
+            <label for="mail">E-mail :</label>
+            <input type="email" id="mail" name="user_mail" required>
+            <br />
+            <br />
+            <label for="mdp">Mot de passe :</label>
+            <input type="password" id="mdp" name="user_mdp" required oninput="verifierCorrespondanceMotDePasse()">
+            <button type="button" onclick="basculerVisibiliteMotDePasse('mdp')"><i class="far fa-eye"></i></button>
+            <br />
+            <i id="icone-correspondance-mot-de-passe" class="fas fa-check-circle" style="color: green; display: none;"></i>
+            <i id="icone-non-correspondance-mot-de-passe" class="fas fa-times-circle" style="color: red; display: none;"></i>
+            <br />
+            <label for="mdp_verf">Vérifier le mot de passe :</label>
+            <input type="password" id="mdp_verif" name="user_mdp_verif" required oninput="verifierCorrespondanceMotDePasse()">
+            <button type="button" onclick="basculerVisibiliteMotDePasse('mdp_verif')"><i class="far fa-eye"></i></button>
+            <i id="icone-correspondance-mot-de-passe-verif" class="fas fa-check-circle" style="color: green; display: none;"></i>
+            <i id="icone-non-correspondance-mot-de-passe-verif" class="fas fa-times-circle" style="color: red; display: none;"></i>
+            <br />
+        </ul>
+
+        <div class="bouton">
+            <button class="bouton-18" role="button" type="submit">C'est parti !</button>
+        </div>
+        <br />
+    </form>
+
+    <script>
+        function verifierCorrespondanceMotDePasse() {
+            var motDePasse = document.getElementById("mdp").value;
+            var confirmerMotDePasse = document.getElementById("mdp_verif").value;
+            var iconeCorrespondance = document.getElementById("icone-correspondance-mot-de-passe");
+            var iconeNonCorrespondance = document.getElementById("icone-non-correspondance-mot-de-passe");
+            var iconeCorrespondanceVerif = document.getElementById("icone-correspondance-mot-de-passe-verif");
+            var iconeNonCorrespondanceVerif = document.getElementById("icone-non-correspondance-mot-de-passe-verif");
+
+            if (motDePasse === confirmerMotDePasse && motDePasse !== '' && confirmerMotDePasse !== '') {
+                iconeCorrespondance.style.display = "inline";
+                iconeNonCorrespondance.style.display = "none";
+                iconeCorrespondanceVerif.style.display = "inline";
+                iconeNonCorrespondanceVerif.style.display = "none";
+            } else if ((motDePasse !== '' || confirmerMotDePasse !== '') && motDePasse !== confirmerMotDePasse) {
+                iconeCorrespondance.style.display = "none";
+                iconeNonCorrespondance.style.display = "inline";
+                iconeCorrespondanceVerif.style.display = "none";
+                iconeNonCorrespondanceVerif.style.display = "inline";
+            } else {
+                iconeCorrespondance.style.display = "none";
+                iconeNonCorrespondance.style.display = "none";
+                iconeCorrespondanceVerif.style.display = "none";
+                iconeNonCorrespondanceVerif.style.display = "none";
+            }
+        }
+
+        function basculerVisibiliteMotDePasse(idInput) {
+            var champMotDePasse = document.getElementById(idInput);
+            var bouton = champMotDePasse.nextElementSibling;
+
+            if (champMotDePasse.type === "password") {
+                champMotDePasse.type = "text";
+                bouton.innerHTML = "<i class='far fa-eye-slash'></i>";
+            } else {
+                champMotDePasse.type = "password";
+                bouton.innerHTML = "<i class='far fa-eye'></i>";
+            }
+        }
+    </script>
+</body>
+</html>

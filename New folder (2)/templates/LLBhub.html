@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/LLBhub.css') }}">
+    <title>LLBhub</title>
+    <h1>LLBhub</h1>
+    <p>Bienvenue sur la plateforme de communication du Lycée Labourdonnais !</p>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/crossword.png') }}">
+    <br />
+    <br />
+    <button class="button-18" role="button" onclick="window.location.href = '{{ url_for('login') }}';">Je me connecte</button>
+    <br />
+    <br />
+    <button class="button-18" role="button" onclick="window.location.href = '{{ url_for('signin') }}';">Je crée mon compte</button>
+</body>
+</html>

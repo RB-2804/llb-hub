@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <link href="{{ url_for('static', filename='LLBhub.css') }}" rel="stylesheet">
+    <title>LLBhub</title>
+    <h1>LLBhub</h1>
+</head>
+<body>
+    <div class="dropdown">
+        <button class="mainmenubtn"><img src="{{ url_for('static', filename='images/menu.png') }}" class="logo"></button>
+        <div class="dropdown-child">
+            <a href="{{ url_for('deconnexion') }}">Se déconnecter</a>
+            <a href="{{ url_for('mon_profil') }}">Mon profil</a>
+            <a href="{{ url_for('messagerie') }}">Messagerie</a>
+            <a href="http://wwww.yourdomain.com/page4.html">Sub-Menu 4</a>
+            <a href="http://wwww.yourdomain.com/page5.html">Sub-Menu 5</a>
+        </div>
+    </div>
+</body>
+</html>

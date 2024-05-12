@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/LLBhub.css') }}">
+    <title>LLBhub - Connexion</title>
+    <h1>LLBhub</h1>
+    <h2>Me connecter à mon compte</h2>
+</head>
+<body>
+    <form action="{{ url_for('login') }}" method="post">
+        <ul>
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="user_nom" />
+            <br /><br />
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="user_prenom" />
+            <br /><br />
+            <label for="mdp">Mot de passe :</label>
+            <input type="password" id="mdp" name="user_mdp" />
+            <button type="button" onclick="basculerVisibiliteMotDePasse('mdp')"><i class="far fa-eye"></i></button>
+            <br />
+            {% if error %}
+            <div style="color: red;">{{ error }}</div>
+            {% endif %}
+        </ul>
+
+        <button class="button-18" role="button" formaction="{{ url_for('mdp_oublie') }}">Mot de passe oublié ?</button>
+        <br /><br />
+
+        <button class="button-18" role="button" type="submit">C'est parti !</button>
+        <br /><br />
+    </form>
+
+    <script>
+        function basculerVisibiliteMotDePasse(idInput) {
+            var champMotDePasse = document.getElementById(idInput);
+            var bouton = champMotDePasse.nextElementSibling;
+
+            if (champMotDePasse.type === "password") {
+                champMotDePasse.type = "text";
+                bouton.innerHTML = "<i class='far fa-eye'></i>";
+            } else {
+                champMotDePasse.type = "password";
+                bouton.innerHTML = "<i class='far fa-eye-slash'></i>";
+            }
+        }
+    </script>
+</body>
+</html>
