@@ -1,0 +1,7 @@
+{% for message, origin in messages %}
+<div class="message {% if origin == 'user' %}user{% else %}group{% endif %}">{{ message }}</div>
+{% endfor %}
+
+{% for message, origin in messages_groupe %}
+<div class="message {% if origin == 'user' %}user{% else %}group{% endif %}">{{ message }}</div>
+{% endfor %}
